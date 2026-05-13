@@ -1,6 +1,6 @@
 # Synapse App
 
-A full-stack SaaS workspace built with Next.js App Router and InsForge/Supabase primitives.
+A full-stack SaaS workspace built with Next.js App Router and InsForge primitives.
 
 ## Features
 
