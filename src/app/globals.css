@@ -1,26 +1,260 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f4f6fb;
+  --foreground: #0f1117;
+  --sidebar-bg: #f0f2f8;
+  --panel-bg: #fbfcfd;
+  --editor-bg: #ffffff;
+  --accent: #6d4ef7;
+  --accent-hover: #5b3ee8;
+  --border: rgba(0,0,0,0.07);
+  --muted: rgba(15,17,23,0.4);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-ibm-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --background: #0f1017;
+  --foreground: #e4e6f0;
+  --sidebar-bg: #0c0d14;
+  --panel-bg: #141519;
+  --editor-bg: #13151e;
+  --accent: #7c6df8;
+  --accent-hover: #8f80ff;
+  --border: rgba(255,255,255,0.06);
+  --muted: rgba(228,230,240,0.38);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120,100,248,0.2) transparent;
+}
+
+.dark * {
+  scrollbar-color: rgba(120,100,248,0.15) transparent;
+}
+
+/* Cover gradient presets */
+.cover-gradient-1 { background: linear-gradient(135deg,#6366f1 0%,#8b5cf6 50%,#a855f7 100%); }
+.cover-gradient-2 { background: linear-gradient(135deg,#ec4899 0%,#f43f5e 100%); }
+.cover-gradient-3 { background: linear-gradient(135deg,#3b82f6 0%,#06b6d4 100%); }
+.cover-gradient-4 { background: linear-gradient(135deg,#10b981 0%,#14b8a6 100%); }
+.cover-gradient-5 { background: linear-gradient(135deg,#f97316 0%,#eab308 100%); }
+.cover-gradient-6 { background: linear-gradient(135deg,#8b5cf6 0%,#ec4899 100%); }
+.cover-gradient-7 { background: linear-gradient(135deg,#1e293b 0%,#334155 50%,#475569 100%); }
+.cover-gradient-8 { background: linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#312e81 100%); }
+
+/* Prose editor */
+.prose-editor {
+  font-size: 1rem;
+  line-height: 1.75;
+  caret-color: var(--accent);
+}
+.prose-editor::placeholder {
+  color: var(--muted);
+}
+
+/* Panel resize handle */
+[data-panel-resize-handle-enabled] {
+  background: transparent !important;
+}
+
+/* --- BlockNote dark theme overrides to match the app shell --- */
+.bn-custom-wrapper {
+  background: var(--panel-bg);
+}
+
+.bn-custom-wrapper .bn-root[data-color-scheme="dark"],
+.bn-custom-wrapper .bn-mantine[data-mantine-color-scheme="dark"] {
+  --bn-colors-editor-background: transparent;
+  --bn-colors-editor-text: #e4e6f0;
+  --bn-colors-menu-background: #141620;
+  --bn-colors-menu-text: #e4e6f0;
+  --bn-colors-tooltip-background: #1a1d2e;
+  --bn-colors-tooltip-text: #e4e6f0;
+  --bn-colors-hovered-background: rgba(124,109,248,0.12);
+  --bn-colors-hovered-text: #e4e6f0;
+  --bn-colors-selected-background: rgba(124,109,248,0.22);
+  --bn-colors-disabled-background: rgba(255,255,255,0.04);
+  --bn-colors-disabled-text: rgba(228,230,240,0.3);
+  --bn-colors-shadow: rgba(0,0,0,0.5);
+  --bn-colors-border: rgba(255,255,255,0.08);
+  --bn-colors-side-menu: rgba(228,230,240,0.2);
+  --bn-colors-highlights-gray-background: rgba(255,255,255,0.06);
+  --bn-colors-highlights-gray-text: #9ca3af;
+  --bn-font-family: var(--font-space-grotesk), sans-serif;
+}
+
+.bn-custom-wrapper .bn-container,
+.bn-custom-wrapper .bn-root,
+.bn-custom-wrapper .bn-editor,
+.bn-custom-wrapper .bn-mantine {
+  background: transparent !important;
+}
+
+.bn-custom-wrapper .bn-editor {
+  min-height: 100%;
+  padding: 0 3.5rem 3rem;
+  font-size: 1rem;
+}
+
+/* Slash menu and formatting toolbar border */
+.bn-custom-wrapper .bn-suggestion-menu,
+.bn-custom-wrapper .bn-formatting-toolbar {
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  background: #141620;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+/* ---- Code block: Shiki-powered, dark themed ---- */
+.bn-custom-wrapper [data-content-type="codeBlock"] {
+  background: #0b0d18;
+  border: 1px solid rgba(124, 109, 248, 0.18);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0.25rem 0;
+}
+
+.bn-custom-wrapper [data-content-type="codeBlock"] pre,
+.bn-custom-wrapper [data-content-type="codeBlock"] .bn-code-block {
+  padding: 1.1rem 1.25rem;
+  font-size: 0.84rem;
+  font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, 'Courier New', monospace;
+  line-height: 1.8;
+  overflow-x: auto;
+  tab-size: 2;
+  /* ensure Shiki colored spans show correctly */
+  color: #e4e6f0;
+}
+
+/* Shiki injects span elements with inline color styles — let them show */
+.bn-custom-wrapper [data-content-type="codeBlock"] span {
+  font-family: inherit;
+}
+
+/* Left accent stripe */
+.bn-custom-wrapper [data-content-type="codeBlock"]::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, #7c6df8, #a855f7);
+  border-radius: 10px 10px 0 0;
+}
+
+.ai-response {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ai-response > :first-child {
+  margin-top: 0;
+}
+
+.ai-response > :last-child {
+  margin-bottom: 0;
+}
+
+.ai-response p,
+.ai-response ul,
+.ai-response ol,
+.ai-response pre,
+.ai-response blockquote,
+.ai-response table,
+.ai-response h1,
+.ai-response h2,
+.ai-response h3,
+.ai-response h4 {
+  margin: 0 0 0.8rem;
+}
+
+.ai-response h1,
+.ai-response h2,
+.ai-response h3,
+.ai-response h4 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.ai-response h1 {
+  font-size: 1.15rem;
+}
+
+.ai-response h2 {
+  font-size: 1.05rem;
+}
+
+.ai-response h3,
+.ai-response h4 {
+  font-size: 0.98rem;
+}
+
+.ai-response ul,
+.ai-response ol {
+  padding-left: 1.1rem;
+}
+
+.ai-response li + li {
+  margin-top: 0.2rem;
+}
+
+.ai-response blockquote {
+  border-left: 2px solid rgba(124,109,248,0.55);
+  color: var(--muted);
+  padding-left: 0.9rem;
+}
+
+.ai-response pre {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: rgba(8, 10, 18, 0.7);
+  padding: 0.9rem 1rem;
+}
+
+.ai-response pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 0.82rem;
+}
+
+.ai-response table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.ai-response th,
+.ai-response td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ai-response th {
+  background: rgba(255,255,255,0.04);
+  font-weight: 600;
+}
+
+.ai-response hr {
+  margin: 1rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
 }
